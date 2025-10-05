@@ -1,22 +1,19 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 export default function Player() {
-  const [name, setName] = useState("");
-  const [entityName, setEntityName] = useState("Unknown");
+  const playerName = useRef();
 
-  function handleChange(e) {
-    setName(e.target.value);
-  }
+  const [name, setName] = useState("Unknown");
 
   function handleClick() {
-    setEntityName(name);
+    setName(playerName.current.value);
   }
 
   return (
     <section id="player">
-      <h2>Welcome {entityName} entity</h2>
+      <h2>Welcome {name || "Unknown"}</h2>
       <p>
-        <input type="text" onChange={handleChange} value={name.toUpperCase()} />
+        <input ref={playerName} type="text" />
         <button onClick={handleClick}>Set Name</button>
       </p>
     </section>
